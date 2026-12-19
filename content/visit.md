@@ -10,7 +10,7 @@ authoring: blocks-v3
 
 :::cafe-hero small
 
-![A street of old houses with café tables outside and a chalkboard sign.](./images/placeholders/hero-street.png)
+![A street of old houses with café tables outside and a chalkboard sign.](./images/photos/hero-street.jpg)
 
 The corner of Mill Lane and Station Road, next to the bakery.
 

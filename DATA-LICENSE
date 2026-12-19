@@ -8,11 +8,9 @@ keep their own licences:
 - The font Figtree (templates/cafe/fonts/figtree-latin.woff2, templates/cafe/fonts/figtree-latin-ext.woff2),
   Copyright 2022 The Figtree Project Authors, under the SIL Open Font License 1.1. The licence is beside the files,
   in templates/cafe/fonts/figtree.LICENSE.txt.
-- The photos the pages are meant to show come from Unsplash (https://unsplash.com) under the Unsplash License
+- The photos in content/images/photos/ come from Unsplash (https://unsplash.com) under the Unsplash License
   (https://unsplash.com/license), which asks for no credit; the footer of every page credits Unsplash all the same.
-  They are not in this folder yet: content/images/placeholders/ holds grey stand-ins, made for this demo and covered
-  by CC0 like the texts, and photos.json names the Unsplash photo of each one. When a photo is brought in, it keeps
-  the Unsplash License and is not covered by CC0.
+  photos.json names the Unsplash photo of each file. The photos keep the Unsplash License and are not covered by CC0.
 
 ----------------------------------------------------------------------------------------------------------------------
 

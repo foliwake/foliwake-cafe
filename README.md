@@ -23,7 +23,7 @@ from commits, so after `degit` make a repository of your own: `git init`, `git a
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how it is made, how to change it, publish it, and take one step back.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
 
-The photos are placeholders for now; section 6 of the guide says which photos they stand for.
+The photos come from Unsplash (Unsplash License); `photos.json` names each one.
 
 Something does not work, or is hard to understand? Please
 [open an issue](https://github.com/foliwake/foliwake-cafe/issues).

@@ -10,7 +10,7 @@ authoring: blocks-v3
 
 :::cafe-hero small
 
-![Ground coffee, a portafilter and a cup with latte art on a wooden board.](./images/placeholders/hero-menu.png)
+![Ground coffee, a portafilter and a cup with latte art on a wooden board.](./images/photos/hero-menu.jpg)
 
 Short on purpose, and it changes with the week.
 

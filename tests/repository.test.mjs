@@ -58,12 +58,12 @@ test('the hours on the home page, on the visit page and in the footer are the sa
   assert.deepEqual(readWeek([footer]), week);
 });
 
-test('every photo is a placeholder listed in photos.json, and every one listed is shown', () => {
+test('every photo is listed in photos.json, and every one listed is shown', () => {
   const { photos } = readJson('photos.json');
   const listed = photos.map(({ file }) => file).sort();
   const shown = [...new Set(picturesShown())].filter((file) => !DRAWN.includes(file)).sort();
   assert.deepEqual(shown, listed);
-  for (const file of listed) assert.ok(existsSync(urlOf(`content/images/placeholders/${file}`)), file);
+  for (const file of listed) assert.ok(existsSync(urlOf(`content/images/photos/${file}`)), file);
 });
 
 test('blocks and pages set no inline styles', () => {

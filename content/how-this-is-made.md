@@ -63,7 +63,7 @@ What it does not do: there is no search, no form, no booking, no account for rea
 | `styles/styles.css` | The frame that every demo of the showroom has: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `drawings/map.svg` | The drawn map. `npm run drawings` writes `content/images/map.png` from it |
-| `photos.json`, `tools/placeholders.sh` | The photos the site is waiting for, and the script that draws a grey stand-in for each |
+| `photos.json` | Which Unsplash photo each file in `content/images/photos/` is |
 | `tools/`, `tests/` | A link checker, and checks that the parts of the folder agree |
 | `.github/workflows/checks.yml` | The same checks on GitHub, for every pull request |
 | `foliwake.config.json` | Where the code and the pages are, for work on your own computer |
@@ -125,7 +125,7 @@ Change the hours in `content/index.md` and save: the line under the photo follow
 
 **The texts and the map** were made for this demo; the café, its people, its address and its prices are invented. They are dedicated to the public domain under CC0 1.0 (`DATA-LICENSE`), so you may copy and change them without asking. The code is under Apache-2.0 (`LICENSE`).
 
-**The photos are not here yet.** The site is meant to show photos from [Unsplash](https://unsplash.com), under the Unsplash License. A page can show only pictures that are files of the site: an address of a picture elsewhere is refused, and `delivery.csp: strict` would block it anyway. Until the files are here, each photo is a grey picture with its name, in `content/images/placeholders/`. `photos.json` names the Unsplash photo that each one stands for. To bring a photo in, save it next to the pages as JPEG or WebP, point the page at it, and remove its placeholder and its line in `photos.json`. `npm test` checks that the two agree.
+**The photos are files of the site.** They come from [Unsplash](https://unsplash.com), under the Unsplash License, and live in `content/images/photos/`. A page can show only pictures that are files of the site: an address of a picture elsewhere is refused, and `delivery.csp: strict` would block it anyway. `photos.json` names the Unsplash photo of each file. To change a photo, save the new one there as JPEG or WebP, point the page at it, and update its line in `photos.json`. `npm test` checks that the two agree.
 
 **The font** is Figtree, under the SIL Open Font License 1.1: `templates/cafe/fonts/`, with its licence beside it.
 

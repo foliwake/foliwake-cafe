@@ -12,7 +12,7 @@ By Nina · 12 December
 
 People ask why the filter list has one line. The short answer is that a coffee tastes best when the person making it has made it a hundred times that week.
 
-![Coffee poured from a gooseneck kettle through a paper filter.](../images/placeholders/pour-over.png)
+![Coffee poured from a gooseneck kettle through a paper filter.](../images/photos/pour-over.jpg)
 
 *Monday morning: dialling in the new coffee before we open.*
 

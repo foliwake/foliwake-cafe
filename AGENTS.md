@@ -31,8 +31,8 @@ Stop and report when a result is different.
 
 ## Photos
 
-The photos are placeholders. Do not download photos unless the person who asked you said so. `photos.json` lists
-which Unsplash photo each placeholder stands for; `npm test` checks that it agrees with the pages.
+The photos in `content/images/photos/` come from Unsplash. Do not download photos unless the person who asked you said
+so. `photos.json` lists which Unsplash photo each file is; `npm test` checks that it agrees with the pages.
 
 ## All checks at once
 

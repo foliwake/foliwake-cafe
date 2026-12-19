@@ -10,7 +10,7 @@ authoring: blocks-v3
 
 :::cafe-hero small
 
-![The café counter among plants and hanging lamps.](./images/placeholders/hero-about.png)
+![The café counter among plants and hanging lamps.](./images/photos/hero-about.jpg)
 
 A corner shop, one espresso machine and the people who come back.
 
@@ -20,7 +20,7 @@ A corner shop, one espresso machine and the people who come back.
 
 :::cafe-columns photo-right
 
-![People talking at tables in front of the coffee bar.](./images/placeholders/people-at-tables.png)
+![People talking at tables in front of the coffee bar.](./images/photos/people-at-tables.jpg)
 
 ## Two people and a coffee machine
 
@@ -38,8 +38,8 @@ Six years on there are five of us, the same machine and twelve tables. We still 
 
 Two roasters, both close enough to visit.
 
-- ![Freshly ground coffee in a portafilter.](./images/placeholders/portafilter.png) **Northside Roasters** Our espresso blend: chocolate, hazelnut, made for milk.
-- ![A cup of black coffee with crema, seen from above.](./images/placeholders/black-coffee.png) **Small Batch Co.** The filter of the week: light roasts from one farm at a time.
-- ![Loaves of seeded bread with ears of wheat.](./images/placeholders/bread.png) **The bakery next door** Sourdough and rye, carried over at half past six.
+- ![Freshly ground coffee in a portafilter.](./images/photos/portafilter.jpg) **Northside Roasters** Our espresso blend: chocolate, hazelnut, made for milk.
+- ![A cup of black coffee with crema, seen from above.](./images/photos/black-coffee.jpg) **Small Batch Co.** The filter of the week: light roasts from one farm at a time.
+- ![Loaves of seeded bread with ears of wheat.](./images/photos/bread.jpg) **The bakery next door** Sourdough and rye, carried over at half past six.
 
 :::

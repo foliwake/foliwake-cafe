@@ -10,7 +10,7 @@ authoring: blocks-v3
 
 :::cafe-hero
 
-![The café counter: a white brick wall, an espresso machine and shelves of coffee bags under warm bulbs.](./images/placeholders/hero-counter.png)
+![The café counter: a white brick wall, an espresso machine and shelves of coffee bags under warm bulbs.](./images/photos/hero-counter.jpg)
 
 A small café with coffee from two roasters we know and a short menu that changes with the week.
 
@@ -37,10 +37,10 @@ A small café with coffee from two roasters we know and a short menu that change
 
 [The whole menu](cafe:menu)
 
-- ![A flat white with leaf latte art on a saucer, plants behind.](./images/placeholders/flat-white.png) **Flat white** *4.20* Double ristretto, whole or oat milk. The one we drink ourselves.
-- ![Coffee poured from a kettle through a paper filter into glass.](./images/placeholders/pour-over.png) **Filter of the week** *4.50* One single origin, brewed by hand. This week: Ethiopia Guji.
-- ![An iced latte in a tall glass, milk swirling into coffee.](./images/placeholders/iced-latte.png) **Iced oat latte** *4.80* Espresso over ice and oat milk. No syrup unless you ask.
-- ![Two croissants on a dark board, dusted with flour.](./images/placeholders/croissants.png) **Morning bake** *from 3.20* Croissants and cardamom buns, out of the oven at seven.
+- ![A flat white with leaf latte art on a saucer, plants behind.](./images/photos/flat-white.jpg) **Flat white** *4.20* Double ristretto, whole or oat milk. The one we drink ourselves.
+- ![Coffee poured from a kettle through a paper filter into glass.](./images/photos/pour-over.jpg) **Filter of the week** *4.50* One single origin, brewed by hand. This week: Ethiopia Guji.
+- ![An iced latte in a tall glass, milk swirling into coffee.](./images/photos/iced-latte.jpg) **Iced oat latte** *4.80* Espresso over ice and oat milk. No syrup unless you ask.
+- ![Two croissants on a dark board, dusted with flour.](./images/photos/croissants.jpg) **Morning bake** *from 3.20* Croissants and cardamom buns, out of the oven at seven.
 
 :::
 
@@ -48,7 +48,7 @@ A small café with coffee from two roasters we know and a short menu that change
 
 :::cafe-columns
 
-![The long room of the café with wooden tables and a bar along the window.](./images/placeholders/long-room.png)
+![The long room of the café with wooden tables and a bar along the window.](./images/photos/long-room.jpg)
 
 ## A small room that opens early
 
@@ -64,14 +64,14 @@ The coffee comes from two roasters we visit, the bread from the bakery next door
 
 :::cafe-gallery
 
-![The café full in the morning, people at the counter and the tables.](./images/placeholders/full-morning.png)
+![The café full in the morning, people at the counter and the tables.](./images/photos/full-morning.jpg)
 
-![A French press on a round table by the window.](./images/placeholders/french-press.png)
+![A French press on a round table by the window.](./images/photos/french-press.jpg)
 
-![Three hands bringing three cups of coffee together.](./images/placeholders/three-cups.png)
+![Three hands bringing three cups of coffee together.](./images/photos/three-cups.jpg)
 
-![A cup of coffee and a notebook on a table in the sun.](./images/placeholders/notebook.png)
+![A cup of coffee and a notebook on a table in the sun.](./images/photos/notebook.jpg)
 
-![Loaves of seeded bread with ears of wheat.](./images/placeholders/bread.png)
+![Loaves of seeded bread with ears of wheat.](./images/photos/bread.jpg)
 
 :::
