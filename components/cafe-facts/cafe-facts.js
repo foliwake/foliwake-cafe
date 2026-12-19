@@ -1,4 +1,5 @@
-// cafe-facts: a fact whose value is opening hours ("**Today** Mon–Fri 7:00–18:00, …") becomes the status of now.
+// cafe-facts: a fact whose value is opening hours ("**Today** Mon–Fri 7:00–18:00, …") shows the status of now.
+// The written hours stay in the text, hidden from sight: screen readers, copies and reader views still get them.
 // Without JavaScript the hours stay as written.
 import { defineBlock } from '@foliwake/block-kit';
 import { readWeek } from '../cafe-hours/hours.js';
@@ -10,13 +11,19 @@ function valueOf(item) {
   return name ? item.textContent.slice(name.textContent.length).trim() : '';
 }
 
-/** Puts a status line in place of the value, and keeps the written hours as its tooltip. */
+function span(className, text = '') {
+  const element = document.createElement('span');
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+/** Shows a status line in place of the value, and keeps the written hours as text after it. */
 function statusInPlace(item, week, ctx) {
   const name = item.querySelector('strong');
-  const line = document.createElement('span');
-  line.className = 'cafe-status';
-  line.title = valueOf(item);
-  item.replaceChildren(name, ' ', line);
+  const line = span('cafe-status');
+  const written = span('cafe-written-hours', ` (${valueOf(item)})`);
+  item.replaceChildren(name, ' ', line, written);
   return keepStatus(line, week, ctx);
 }
 

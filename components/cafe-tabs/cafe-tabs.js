@@ -2,9 +2,11 @@
 // Each block is one panel; its title names its tab. Without JavaScript all panels are shown, one under the other.
 // The arrow keys, Home and End move between the tabs (the ARIA "tabs" pattern, with automatic activation).
 import { defineBlock } from '@foliwake/block-kit';
+import { trimEdges } from './trim-edges.js';
 
 const SELECTOR = '[data-component="cafe-tabs"]';
 const KEYS = { ArrowRight: 1, ArrowLeft: -1 };
+const PANEL_ATTRIBUTES = ['hidden', 'role', 'id', 'tabindex', 'aria-labelledby'];
 
 /** The blocks of the same set: this one and the cafe-tabs blocks directly before and after it. */
 function setOf(root) {
@@ -22,7 +24,16 @@ function tabFor(panel, ctx, index) {
   tab.textContent = panel.querySelector('[data-field="title"]').textContent;
   ctx.attrs(tab, { role: 'tab', id: ctx.id(`tab-${index}`), 'aria-controls': ctx.id(`panel-${index}`) });
   ctx.attrs(panel, { role: 'tabpanel', id: ctx.id(`panel-${index}`), 'aria-labelledby': ctx.id(`tab-${index}`) });
+  // The first thing in a panel, its title, is hidden and cannot take the focus; WAI-ARIA tabs then ask for tabindex.
+  panel.tabIndex = 0;
   return tab;
+}
+
+/** Gives the panels back as the page wrote them: all shown, one under the other. */
+function release(panels) {
+  for (const panel of panels) {
+    for (const name of PANEL_ATTRIBUTES) panel.removeAttribute(name);
+  }
 }
 
 function select(tabs, panels, chosen) {
@@ -48,8 +59,8 @@ function wrapAbout(item) {
   about.className = 'cafe-about';
   about.append(...rest);
   about.normalize();
-  about.textContent = about.textContent.trim();
-  if (about.textContent) item.append(about);
+  trimEdges([...about.childNodes]);
+  if (about.textContent || about.firstElementChild) item.append(about);
 }
 
 export default defineBlock('cafe-tabs', (fields, ctx) => {
@@ -70,5 +81,8 @@ export default defineBlock('cafe-tabs', (fields, ctx) => {
     tabs[next].focus();
   });
   select(tabs, panels, 0);
-  return () => list.remove();
+  return () => {
+    list.remove();
+    release(panels);
+  };
 });

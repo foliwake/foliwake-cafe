@@ -7,7 +7,7 @@ Stop and report when a result is different.
 
 | Command | Expected |
 | --- | --- |
-| `npm test` | `pass 11`, `fail 0` |
+| `npm test` | `pass 14`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake page check` | `8 page(s) checked: 0 error(s), 0 warning(s).` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |

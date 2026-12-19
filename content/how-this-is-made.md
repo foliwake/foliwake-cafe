@@ -101,7 +101,7 @@ The name of the folder is also the name of your site in section 9: at most 12 lo
 Now check it and look at it:
 
 ```sh
-npm test                # 11 tests pass
+npm test                # 14 tests pass
 npm run check           # 0 errors: the server runs the same checks on the code
 foliwake page check     # 8 pages, 0 errors: the pages, the header and the footer
 foliwake dev --watch    # leave it running; it starts the engine in Docker
@@ -172,7 +172,7 @@ What happens when a reader opens the home page:
 1. The server answers with finished HTML made from `content/index.md`. Every text, link and picture is in it.
 2. The browser loads `styles/styles.css`, then `templates/cafe/cafe.css`, then the styles of the blocks on this page.
 3. `scripts/components.js` finds the blocks and loads the script of each one that has one. If one script fails, the other blocks still work.
-4. `components/cafe-facts/cafe-facts.js` finds the hours in "Today", works out whether the café is open, and writes that in their place. The reading of the hours is in `components/cafe-hours/hours.js`, shared with the hours on the visit page. `components/cafe-cards/cafe-cards.js` turns each line of the list into a card.
+4. `components/cafe-facts/cafe-facts.js` finds the hours in "Today", works out whether the café is open, and shows that in their place. The written hours stay in the text, hidden from sight, for screen readers. The reading of the hours is in `components/cafe-hours/hours.js`, shared with the hours on the visit page. `components/cafe-cards/cafe-cards.js` turns each line of the list into a card.
 5. `templates/cafe/cafe.js` adds the line under the header when the page scrolls, marks the open page in it, and adds the "Show blocks" switch.
 
 The blocks:
