@@ -42,10 +42,10 @@ function picturesShown() {
     .map(([, path]) => path.split('/').pop());
 }
 
-test('every page has an entry in the link table with its address, and every entry has a page', () => {
-  const links = readJson('references/cafe.json').sets['*'];
+test('every page has a row in the table of pages with its address, and every row has a page', () => {
+  const rows = readJson('content/data/cafe.json');
   const pages = Object.fromEntries(pageFiles.map((file) => [file.split('/').pop().slice(0, -3), addressOf(file)]));
-  assert.deepEqual(Object.fromEntries(Object.entries(links).map(([name, { href }]) => [name, href])), pages);
+  assert.deepEqual(Object.fromEntries(rows.map(({ id, href }) => [id, href])), pages);
 });
 
 test('the hours on the home page, on the visit page and in the footer are the same week', () => {

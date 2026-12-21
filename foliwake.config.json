@@ -4,6 +4,7 @@
     {
       "id": "cafe",
       "code": { "root": "." },
+      "collections": {},
       "sources": [
         {
           "id": "content",
