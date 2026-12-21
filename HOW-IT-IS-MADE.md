@@ -27,7 +27,8 @@ What it does not do: there is no search, no form, no booking, no account for rea
 | `content/nav.md`, `content/footer.md` | The header and the footer: pages too, shown on every page |
 | `components/cafe-*/` | The eight blocks: their fields, styles and scripts |
 | `templates/cafe/` | The look of every page, the fonts, and the "Show blocks" switch |
-| `references/cafe.json` | The link table: the name of each page and its address |
+| `content/data/cafe.json` | The table of pages: the name of each page and its address. Authors work here too. |
+| `models/`, `collections/` | What the fields of the table are, and which file the collection reads |
 | `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that every demo of the showroom has: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
@@ -124,7 +125,10 @@ In `site.yaml`:
 
 `access.yaml` opens every page to everyone, for delivery services that ask.
 
-**Links between pages** go through the link table. An author writes a name, and the table turns it into an address:
+**Links between pages** go through the table of pages. An author writes a name, and the table turns it into an
+address. `"collections": {}` in `foliwake.config.json` turns tables on; `models/link.json` says that a row has an `id`,
+a `label` and an `href`, and `collections/cafe.json` that the rows of the collection `cafe` are in
+`content/data/cafe.json`:
 
 ```md
 [Our story](cafe:about)
@@ -232,16 +236,16 @@ It shows what will change and asks. Your file still has the new text, so undo it
 git checkout content/index.md
 ```
 
-**A new journal post.** A new page needs a line in the link table, and the table is code. Copy `content/journal/one-filter-a-week.md` to `content/journal/new-beans.md` and give it another `id` and title. Add a line `new-beans` with the address `/journal/new-beans` to `references/cafe.json`. Then commit, because the server takes code from your last commit only:
+**A new journal post.** A new page needs a row in the table of pages. The table is content, as the pages are, so no
+code changes. Copy `content/journal/one-filter-a-week.md` to `content/journal/new-beans.md` and give it another `id`
+and title. Add a row `new-beans` with the address `/journal/new-beans` to `content/data/cafe.json`:
 
 ```sh
-git add content references
-git commit -m "A new journal post"
 foliwake preview
-foliwake publish        # asks before it releases the code too
+foliwake publish
 ```
 
-That is one release, so `foliwake release rollback` takes back the page and the code together.
+That is one release, so `foliwake release rollback` takes back the page and its row together.
 
 **A deletion.** First remove every link to the page and publish that, so that no link leads nowhere. Then take the page off the live site, and delete its file:
 
@@ -250,7 +254,7 @@ foliwake project unpublish content/journal/new-beans.md
 git rm content/journal/new-beans.md
 ```
 
-Remove its line from `references/cafe.json` too. That goes live with your next code release.
+Remove its row from `content/data/cafe.json` too. No page shows that row any more, so nothing else changes.
 
 ## 11. Update the data
 
@@ -276,7 +280,7 @@ foliwake docker remove --delete-data
 
 | Limit | Number | What would remove it |
 | --- | --- | --- |
-| Links inside a block | names of the link table only | links in block fields, not yet planned |
+| Links inside a block | names of the table of pages only | links in block fields, not yet planned |
 | Pictures | files of the site, no SVG | nothing planned that we know of |
 | Code sent from a folder without a repository address | 512 KiB of Git history | a repository address |
 | Rollback | the whole site, not one page | planned for data sets, not for pages |

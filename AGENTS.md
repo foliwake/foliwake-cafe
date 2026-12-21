@@ -25,7 +25,7 @@ Stop and report when a result is different.
 
 1. Create `content/<name>.md` (or `content/journal/<name>.md` for a post) with a new `id` that starts with `cafe-`
    and `template: cafe`. Do not write a `path`.
-2. Add `<name>` and its address to `references/cafe.json`.
+2. Add a row for `<name>` to `content/data/cafe.json`: its `id`, `label` and address (`href`).
 3. Link to it as `[text](cafe:<name>)`. Never write an address such as `/menu` in a block.
 4. Raise the expected number of pages: `pages` in `package.json`, here, and in `HOW-IT-IS-MADE.md`.
 
