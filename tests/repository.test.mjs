@@ -1,17 +1,20 @@
 // What the engine cannot know about this repository: that its parts agree with each other.
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { readWeek } from '../components/cafe-hours/hours.js';
 import { guidePage } from '../tools/guide.mjs';
+import { nameOf, picturesOf } from '../tools/pictures.mjs';
 
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
 const FRAGMENTS = ['nav.md', 'footer.md'];
 const DRAWN = ['map.png']; // drawn for this demo, from drawings/
+const PHOTOS = 'photos/';
 const IMAGE = /!\[[^\]]*\]\(([^)\s]+)/g;
+const set = picturesOf(new URL('../pictures', import.meta.url).pathname);
 
 const urlOf = (path) => new URL(`../${path}`, import.meta.url);
 const read = (path) => readFileSync(urlOf(path), 'utf8');
@@ -36,10 +39,10 @@ function codeFiles() {
     .filter((file) => /\.(css|js|mjs)$/.test(file) && file !== FROM_CREATE_FOLIWAKE);
 }
 
-/** Every picture a page shows, as the name of its file. */
+/** Every picture a page shows, as the page names it. */
 function picturesShown() {
   return [...pageFiles, ...FRAGMENTS].flatMap((file) => [...read(`content/${file}`).matchAll(IMAGE)])
-    .map(([, path]) => path.split('/').pop());
+    .map(([, address]) => address);
 }
 
 test('every page has a row in the table of pages with its address, and every row has a page', () => {
@@ -58,12 +61,13 @@ test('the hours on the home page, on the visit page and in the footer are the sa
   assert.deepEqual(readWeek([footer]), week);
 });
 
-test('every photo is listed in photos.json, and every one listed is shown', () => {
-  const { photos } = readJson('photos.json');
-  const listed = photos.map(({ file }) => file).sort();
-  const shown = [...new Set(picturesShown())].filter((file) => !DRAWN.includes(file)).sort();
-  assert.deepEqual(shown, listed);
-  for (const file of listed) assert.ok(existsSync(urlOf(`content/images/photos/${file}`)), file);
+test('the pages show the pictures of the set, each by its name in the media catalog, and no other', () => {
+  assert.deepEqual([...new Set(picturesShown())].sort(), set.map((file) => `asset:${nameOf(file)}`).sort());
+});
+
+test('every photo of the set is listed in photos.json, and no other', () => {
+  const listed = readJson('photos.json').photos.map(({ file }) => `${PHOTOS}${file}`).sort();
+  assert.deepEqual(set.filter((file) => !DRAWN.includes(file)), listed);
 });
 
 test('blocks and pages set no inline styles', () => {

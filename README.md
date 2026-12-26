@@ -13,7 +13,8 @@ You need Node.js 22.22 or newer, Git and Docker.
 npx degit foliwake/foliwake-cafe my-cafe      # or: git clone https://github.com/foliwake/foliwake-cafe my-cafe
 cd my-cafe
 
-npm install -g foliwake@0.16.0
+npm install -g foliwake@0.22.0
+npm run pictures                              # the pictures, for your computer only
 foliwake dev --watch                          # http://127.0.0.1:3000/
 ```
 
@@ -23,6 +24,7 @@ from commits, so after `degit` make a repository of your own: `git init`, `git a
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how it is made, how to change it, publish it, and take one step back.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
 
+The live site has its pictures in the media catalog of its server. The same pictures are in `pictures/`, for your copy.
 The photos come from Unsplash (Unsplash License); `photos.json` names each one.
 
 Something does not work, or is hard to understand? Please

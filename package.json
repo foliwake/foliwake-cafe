@@ -12,7 +12,9 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "crawl": "node tools/crawl.mjs",
     "guide": "node tools/guide.mjs",
-    "drawings": "sh tools/drawings.sh"
+    "drawings": "sh tools/drawings.sh",
+    "pictures": "node tools/pictures.mjs",
+    "pictures:send": "node tools/pictures.mjs send"
   },
   "engines": {
     "node": ">=22.22"

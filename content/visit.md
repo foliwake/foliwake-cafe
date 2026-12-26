@@ -10,7 +10,7 @@ authoring: blocks-v3
 
 :::cafe-hero small
 
-![A street of old houses with café tables outside and a chalkboard sign.](./images/photos/hero-street.jpg)
+![A street of old houses with café tables outside and a chalkboard sign.](asset:photos/hero-street)
 
 The corner of Mill Lane and Station Road, next to the bakery.
 
@@ -40,6 +40,6 @@ The corner of Mill Lane and Station Road, next to the bakery.
 
 :::cafe-embed
 
-![Map: Halfpenny Coffee on the corner of Mill Lane and Station Road, next to the bakery; bus 12 stops nearby.](./images/map.png "Mill Lane at Station Road, next to the bakery.")
+![Map: Halfpenny Coffee on the corner of Mill Lane and Station Road, next to the bakery; bus 12 stops nearby.](asset:map "Mill Lane at Station Road, next to the bakery.")
 
 :::

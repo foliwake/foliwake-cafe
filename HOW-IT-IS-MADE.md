@@ -17,13 +17,14 @@ Halfpenny Coffee is a café that does not exist. Its site is the simplest demo o
 - The "Show blocks" switch, which draws a line around every block and writes its name in the corner. `?blocks` at the end of an address opens a page with it switched on.
 - Whether the café is open now, worked out in the reader's browser from the hours written on the page.
 
-What it does not do: there is no search, no form, no booking, no account for readers and no build step. The photos are not here yet (section 6).
+What it does not do: there is no search, no form, no booking, no account for readers and no build step. The photos are not part of the pages: section 6 says where they are.
 
 ## 2. What is in this folder
 
 | Path | What it is |
 | --- | --- |
-| `content/` | The pages, one Markdown file each, and their pictures. Authors work here. |
+| `content/` | The pages, one Markdown file each. Authors work here. |
+| `pictures/` | The pictures, as a set for a copy of this site. The live site has them in its media catalog (section 6) |
 | `content/nav.md`, `content/footer.md` | The header and the footer: pages too, shown on every page |
 | `components/cafe-*/` | The eight blocks: their fields, styles and scripts |
 | `templates/cafe/` | The look of every page, the fonts, and the "Show blocks" switch |
@@ -32,8 +33,8 @@ What it does not do: there is no search, no form, no booking, no account for rea
 | `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that every demo of the showroom has: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
-| `drawings/map.svg` | The drawn map. `npm run drawings` writes `content/images/map.png` from it |
-| `photos.json` | Which Unsplash photo each file in `content/images/photos/` is |
+| `drawings/map.svg` | The drawn map. `npm run drawings` writes `pictures/map.png` from it |
+| `photos.json` | Which Unsplash photo each file in `pictures/photos/` is |
 | `tools/`, `tests/` | A link checker, and checks that the parts of the folder agree |
 | `.github/workflows/checks.yml` | The same checks on GitHub, for every pull request |
 | `foliwake.config.json` | Where the code and the pages are, for work on your own computer |
@@ -41,10 +42,10 @@ What it does not do: there is no search, no form, no booking, no account for rea
 
 ## 3. Versions
 
-The checks of section 4 and the steps of section 5 were followed on 19 December 2026 in this repository, with Node.js 22.23 and the `foliwake` command built from the engine at commit `5cd8574e`. The two ways to copy it in section 4, and sections 9 and 10, were not yet followed for this demo: sections 9 and 10 are the commands of the showroom's Kitchen Notes, which were tried there with the `foliwake` command 0.16.0. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+The checks of section 4 and the steps of section 5 were followed on 19 December 2026 in this repository, with Node.js 22.23 and the `foliwake` command built from the engine at commit `5cd8574e`. The two ways to copy it in section 4, and sections 9 and 10, were not yet followed for this demo: sections 9 and 10 are the commands of the showroom's Kitchen Notes, which were tried there with the `foliwake` command 0.16.0. On 26 December 2026 the pictures moved to the media catalog, and the commands of section 4 ran again, on GitHub, with the `foliwake` command 0.22.0; `npm run pictures:send` in section 9 was not yet followed on a new server. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.16.0
+npm install -g foliwake@0.22.0
 foliwake --version
 ```
 
@@ -71,9 +72,10 @@ The name of the folder is also the name of your site in section 9: at most 12 lo
 Now check it and look at it:
 
 ```sh
-npm test                # 14 tests pass
+npm test                # 15 tests pass
 npm run check           # 0 errors: the server runs the same checks on the code
-foliwake page check     # 8 pages, 0 errors: the pages, the header and the footer
+foliwake page check     # 8 pages, 0 errors; 5 warnings: there is no site yet that has the pictures
+npm run pictures        # puts the 18 pictures where the next command finds them
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```
 
@@ -95,13 +97,25 @@ Change the hours in `content/index.md` and save: the line under the photo follow
 
 **The texts and the map** were made for this demo; the café, its people, its address and its prices are invented. They are dedicated to the public domain under CC0 1.0 (`DATA-LICENSE`), so you may copy and change them without asking. The code is under Apache-2.0 (`LICENSE`).
 
-**The photos are files of the site.** They come from [Unsplash](https://unsplash.com), under the Unsplash License, and live in `content/images/photos/`. A page can show only pictures that are files of the site: an address of a picture elsewhere is refused, and `delivery.csp: strict` would block it anyway. `photos.json` names the Unsplash photo of each file. To change a photo, save the new one there as JPEG or WebP, point the page at it, and update its line in `photos.json`. `npm test` checks that the two agree.
+**The pictures are in the media catalog of the site,** the page "Media" of the dashboard, and a page names one: `![Loaves of bread](asset:photos/bread)`. So a picture has one place, however many pages show it, and a new version of it needs no commit. An address of a picture elsewhere is refused, and `delivery.csp: strict` would block it anyway.
+
+**Your copy has no catalog yet.** That is what the folder `pictures/` is for: `npm run pictures` copies it to `.foliwake/drafts/`, where `foliwake dev` finds a picture by its name before any server has it. A list in the corner of each page says that these are drafts. Section 9 sends them to your own server.
+
+**To change a photo,** save the new one under the same name in `.foliwake/drafts/photos/` and look at the page. When you like it, send it, and publish the pages that show it:
+
+```sh
+foliwake asset add .foliwake/drafts/photos/bread.jpg --as photos/bread --update
+```
+
+To keep the set for copies right too, save the photo in `pictures/photos/` and update its line in `photos.json`. `npm test` checks that the pages, the set and `photos.json` agree.
+
+**The photos** come from [Unsplash](https://unsplash.com), under the Unsplash License. `photos.json` names the Unsplash photo of each file.
 
 **The font** is Figtree, under the SIL Open Font License 1.1: `templates/cafe/fonts/`, with its licence beside it.
 
-**The map** is a drawing, `drawings/map.svg`. Pages take raster pictures only, so `npm run drawings` writes it out as `content/images/map.png` (needs `rsvg-convert` and ImageMagick).
+**The map** is a drawing, `drawings/map.svg`. Pages take raster pictures only, so `npm run drawings` writes it out as `pictures/map.png` (needs `rsvg-convert` and ImageMagick).
 
-**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends the pages and the pictures of `content/`. They end in the storage of your server: in this guide its own disk, a Docker volume. The commands are the same with an S3-compatible bucket.
+**How the files get to the site.** In section 9, `foliwake connect` sends the code of your last commit, `npm run pictures:send` the pictures, and `foliwake preview` the pages of `content/`. They end in the storage of your server: in this guide its own disk, a Docker volume. The commands are the same with an S3-compatible bucket.
 
 ## 7. The Foliwake configuration
 
@@ -196,7 +210,15 @@ Make a site for this folder. The command sends the code of your last commit, and
 foliwake connect --create my-cafe --repository none --server http://localhost:8080
 ```
 
-Now build the preview. The command first uploads the pages and the pictures of `content/`, then the server makes the preview from them:
+Send the pictures to the media catalog of the new site. A preview needs them there, because drafts are only for your own computer. It takes one command each for 18 pictures; running it again changes nothing:
+
+```sh
+npm run pictures:send
+```
+
+The first picture starts the catalog of the site. From then on the storage of the site cannot be moved or reset yet, and pictures cannot be deleted yet.
+
+Now build the preview. The command uploads the pages of `content/`, then the server makes the preview from them:
 
 ```sh
 foliwake preview
