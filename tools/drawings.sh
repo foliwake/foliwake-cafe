@@ -6,5 +6,5 @@ set -eu
 for drawing in drawings/*.svg; do
   name=$(basename "$drawing" .svg)
   rsvg-convert --width 1600 "$drawing" | magick png:- -strip -colors 64 -define png:compression-level=9 \
-    "content/images/$name.png"
+    "pictures/$name.png"
 done

@@ -11,7 +11,7 @@
       "name": "picture",
       "type": "image",
       "label": {
-        "en": "The picture, with its caption as the title: ![what it shows](./images/map.png \"Caption\")"
+        "en": "The picture, with its caption as the title: ![what it shows](asset:map \"Caption\")"
       }
     }
   ]

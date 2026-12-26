@@ -23,4 +23,5 @@ follow_links() {
 npm run --silent check
 npm test --silent
 "$foliwake" page check
+npm run --silent pictures
 [ "${LINKS:-yes}" = no ] || follow_links
