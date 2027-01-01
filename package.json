@@ -5,7 +5,7 @@
   "description": "Halfpenny Coffee: a small caf\u00e9 site made of plain blocks, published with Foliwake.",
   "license": "Apache-2.0",
   "scripts": {
-    "check": "npx @foliwake/site-check@0.14.1",
+    "check": "npx @foliwake/site-check@0.32.0",
     "check:pages": "foliwake page check",
     "check:all": "sh tools/check-all.sh",
     "dev": "foliwake dev --watch",
