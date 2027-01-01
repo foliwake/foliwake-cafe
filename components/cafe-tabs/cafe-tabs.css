@@ -44,17 +44,6 @@
       padding: 0;
       list-style: none;
     }
-
-    & [data-item] {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2px 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    & [data-item] em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
-    & .cafe-about { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
   }
 
   /* The paragraph after the last tab belongs to all of them: a note that stays in sight. */

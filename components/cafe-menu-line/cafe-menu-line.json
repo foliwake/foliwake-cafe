@@ -1,0 +1,21 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": { "en": "Menu line" },
+  "description": { "en": "One line of the menu, in the file and on the page, with a price to try." },
+  "fields": [
+    { "name": "hint", "type": "text", "max": 1, "label": { "en": "What to try; shown only when scripts run" } },
+    { "name": "file", "type": "heading", "level": 3, "label": { "en": "Title above the line of the file" } },
+    { "name": "source", "type": "text", "max": 1, "label": { "en": "The line as code, with its price in bold" } },
+    { "name": "result", "type": "heading", "level": 3, "label": { "en": "Title above the finished line" } },
+    {
+      "name": "menu", "type": "text", "min": 2, "max": 2,
+      "label": { "en": "**Name** *price*, then a line about it" }
+    }
+  ],
+  "ui": {
+    "en": {
+      "price": "Price of the espresso in the file",
+      "reset": "Start again"
+    }
+  }
+}

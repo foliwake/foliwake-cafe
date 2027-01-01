@@ -2,6 +2,6 @@
   "label": "Halfpenny Coffee",
   "blocks": [
     "cafe-hero", "cafe-facts", "cafe-cards", "cafe-columns", "cafe-gallery", "cafe-tabs", "cafe-hours", "cafe-embed",
-    "guide-contents"
+    "cafe-menu-line"
   ]
 }

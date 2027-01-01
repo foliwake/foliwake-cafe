@@ -7,7 +7,7 @@ Stop and report when a result is different.
 
 | Command | Expected |
 | --- | --- |
-| `npm test` | `pass 15`, `fail 0` |
+| `npm test` | `pass 18`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake page check` | `8 page(s) checked: 0 error(s), 5 warning(s).`: without a linked site nobody can look the pictures up |
 | `npm run pictures` | `18 pictures are in .foliwake/drafts: foliwake dev shows them.` |
@@ -21,6 +21,9 @@ Stop and report when a result is different.
    blocks.
 3. The opening hours are written on the home page, on the visit page and in the footer. Change all three:
    `npm test` compares them.
+4. `content/how-this-is-made.md` is for visitors who are not developers: keep commands and file names in
+   `HOW-IT-IS-MADE.md`. It repeats the espresso line of `content/menu.md`, and so does the example of the block
+   `cafe-menu-line`. Change all three: `npm test` compares them.
 
 ## Add a page
 
@@ -63,6 +66,5 @@ and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 ## Do not
 
 - Do not edit `scripts/components.js`: it is the block loader as `foliwake create` wrote it.
-- Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.
 - Do not commit keys, tokens or the folder `.foliwake/`.

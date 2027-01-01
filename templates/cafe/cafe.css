@@ -51,7 +51,7 @@
     /* The page edge: the gutter, or more where the window is wider than the page. */
     --inset: max(var(--gutter), (100% - var(--page)) / 2 + var(--gutter));
 
-    /* The names of the frame (styles/styles.css) and of the guide's contents, set to the café's tokens. */
+    /* The names of the frame (styles/styles.css), set to the café's tokens. */
     --color-page: var(--ground);
     --color-surface: var(--white);
     --color-text: var(--ink);
@@ -79,10 +79,10 @@
   p { margin: 0; }
 
   /* Each section of a page is the width of the window and holds one block, or text, in the page's column. One gap
-     stands between two of them. The guide lays out its own sections (guide-contents). */
+     stands between two of them. */
   main { max-width: none; padding: 8px 0 0; }
   main > section + section { margin-top: var(--gap); }
-  main:not(:has(> [data-section-style="contents"])) > section { padding-inline: var(--inset); }
+  main > section { padding-inline: var(--inset); }
 
   /* Text without a block. */
   main > section > :is(h2, p, ul) + :is(p, ul) { margin-top: 14px; }
@@ -214,12 +214,26 @@
     & blockquote p { margin: 0; font-size: inherit; }
   }
 
-  /* The guide: headings of reading size. */
-  main:has(> [data-section-style="contents"]) {
-    & h1 { margin-bottom: 18px; }
-    & h2 { margin-bottom: 12px; font-size: 28px; }
-    & p, & ul, & ol { margin-bottom: 1rem; }
-    & > section + section { margin-top: 0; }
+  /* One line of the menu: the name, the price at the end, and a line about it. The menu (cafe-tabs) has many of them,
+     and "How this is made" shows one (cafe-menu-line). */
+  :is([data-component="cafe-tabs"] [data-item], [data-component="cafe-menu-line"] [data-field="menu"]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+
+    & em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+    & :is(.cafe-about, p:last-child) { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+  }
+
+  /* "How this is made": the narrow column of the journal, with one block in it. */
+  main:has([data-component="cafe-menu-line"]) {
+    & > section { padding-inline: max(var(--gutter), (100% - var(--text-width)) / 2); }
+
+    & h1 { padding-top: clamp(0px, 4vw - 16px, 40px); font-size: clamp(36px, 5vw, 54px); }
+    & h1 + p { margin-top: 16px; font-size: 20px; line-height: 1.45; }
+    & h2 { margin-top: 36px; font-size: 28px; scroll-margin-top: 110px; }
   }
 
   /* "Show blocks", for developers: every block gets a dashed outline and its name in the corner. cafe.js puts the
@@ -310,17 +324,5 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; }
-  }
-}
-
-/* The guide's code colours have a dark set for dark browsers; the café stays light, so it keeps the light set.
-   Outside every layer, because the guide's own rules are in the last one. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --code-comment: #4f5a5e;
-    --code-string: #7a3b00;
-    --code-command: #0b4f8a;
-    --code-variable: #7a1f5c;
-    --code-option: #1f5a2e;
   }
 }

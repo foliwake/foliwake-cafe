@@ -1,19 +1,13 @@
----
-id: cafe-how-this-is-made
-title: How this is made
-description: A small café site made of eight plain blocks, from an empty folder to a server of your own.
-template: cafe
-authoring: blocks-v3
----
+# How Halfpenny Coffee is made: the guide for developers
 
-# How Halfpenny Coffee is made
+The [short version](https://cafe.showroom.foliwake.org/how-this-is-made) is a page of the site, for anyone.
 
-Halfpenny Coffee is a café that does not exist. Its site is the simplest demo of the [Foliwake showroom](https://showroom.foliwake.org): five pages, eight plain blocks, no data. Switch on "Show blocks" at the bottom of any page to see which block makes which part.
+Halfpenny Coffee is a café that does not exist. Its site is the simplest demo of the [Foliwake showroom](https://showroom.foliwake.org): six pages, nine plain blocks, no data. Switch on "Show blocks" at the bottom of any page to see which block makes which part.
 
 ## 1. What you get
 
-- A café site of five pages (home, menu, about, visit and one journal post) and this guide: 6 pages.
-- Every page is a Markdown file. Each part of a page is one block, a folder of its own with its fields, its styles and, for four of them, a small script. Headings, paragraphs, lists, pictures and quotes need no block.
+- A café site of five pages (home, menu, about, visit and one journal post) and a page about how it is made: 6 pages.
+- Every page is a Markdown file. Each part of a page is one block, a folder of its own with its fields, its styles and, for five of them, a small script. Headings, paragraphs, lists, pictures and quotes need no block.
 - The "Show blocks" switch, which draws a line around every block and writes its name in the corner. `?blocks` at the end of an address opens a page with it switched on.
 - Whether the café is open now, worked out in the reader's browser from the hours written on the page.
 
@@ -26,11 +20,10 @@ What it does not do: there is no search, no form, no booking, no account for rea
 | `content/` | The pages, one Markdown file each. Authors work here. |
 | `pictures/` | The pictures, as a set for a copy of this site. The live site has them in its media catalog (section 6) |
 | `content/nav.md`, `content/footer.md` | The header and the footer: pages too, shown on every page |
-| `components/cafe-*/` | The eight blocks: their fields, styles and scripts |
+| `components/cafe-*/` | The nine blocks: their fields, styles and scripts |
 | `templates/cafe/` | The look of every page, the fonts, and the "Show blocks" switch |
 | `content/data/cafe.json` | The table of pages: the name of each page and its address. Authors work here too. |
 | `models/`, `collections/` | What the fields of the table are, and which file the collection reads |
-| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that every demo of the showroom has: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `drawings/map.svg` | The drawn map. `npm run drawings` writes `pictures/map.png` from it |
@@ -72,7 +65,7 @@ The name of the folder is also the name of your site in section 9: at most 12 lo
 Now check it and look at it:
 
 ```sh
-npm test                # 15 tests pass
+npm test                # 18 tests pass
 npm run check           # 0 errors: the server runs the same checks on the code
 foliwake page check     # 8 pages, 0 errors; 5 warnings: there is no site yet that has the pictures
 npm run pictures        # puts the 18 pictures where the next command finds them
@@ -174,6 +167,7 @@ The blocks:
 | `cafe-tabs` | yes | menu: one block per tab; blocks next to each other become one set of tabs |
 | `cafe-hours` | yes | visit |
 | `cafe-embed` | no | visit: the map in a frame, with its caption |
+| `cafe-menu-line` | yes | how this is made: one line of the menu, in the file and on the page, with a price to try |
 
 The journal post is a page with no block at all: headings, paragraphs, a picture and a quote.
 
@@ -290,7 +284,7 @@ If nothing changed, `foliwake publish` says "Nothing to publish" and makes no re
 - **Photos.** Section 6. The engine makes smaller sizes of each one. With photos the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
 - **Another look.** The colours, the sizes and the font are tokens at the top of `templates/cafe/cafe.css`; the blocks use them and set no colours of their own.
 - **Another block.** Copy the folder of the block that is closest, rename it and its files, and add its name to `templates/cafe/cafe.json`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
+- **The page "How this is made".** Edit `content/how-this-is-made.md`, as any page. It repeats the espresso line of the menu; `npm test` fails when the two disagree.
 
 When you are done, remove the server and everything on it:
 

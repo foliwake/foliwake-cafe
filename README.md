@@ -21,7 +21,8 @@ foliwake dev --watch                          # http://127.0.0.1:3000/
 `degit` copies the files without the history of this repository; `git clone` keeps it. A Foliwake server takes code
 from commits, so after `degit` make a repository of your own: `git init`, `git add .`, `git commit`.
 
-- [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how it is made, how to change it, publish it, and take one step back.
+- [How Halfpenny Coffee is made](https://cafe.showroom.foliwake.org/how-this-is-made): the short version, for anyone.
+- [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): the full guide: how to change the site, publish it, and take one step back.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
 
 The live site has its pictures in the media catalog of its server. The same pictures are in `pictures/`, for your copy.

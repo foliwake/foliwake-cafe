@@ -4,7 +4,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { readWeek } from '../components/cafe-hours/hours.js';
-import { guidePage } from '../tools/guide.mjs';
 import { nameOf, picturesOf } from '../tools/pictures.mjs';
 
 const MAX_COLUMNS = 120;
@@ -77,8 +76,15 @@ test('blocks and pages set no inline styles', () => {
   for (const file of [...pageFiles, ...FRAGMENTS]) assert.doesNotMatch(read(`content/${file}`), /style=/, file);
 });
 
-test('the guide on the site is HOW-IT-IS-MADE.md', () => {
-  assert.equal(read('content/how-this-is-made.md'), guidePage(read('HOW-IT-IS-MADE.md')), 'run: npm run guide');
+test('"How this is made" shows the espresso line of the real menu, and so does the example of the block', () => {
+  const line = /^- \*\*Espresso\*\* \*([^*]+)\* (.+)$/m.exec(read('content/menu.md'));
+  const [written, price, about] = line;
+  const inFile = `\`${written.replace(price, `\`**${price}**\``)}\``;
+  const onMenu = `**Espresso** *${price}*\n\n${about}`;
+  for (const file of ['content/how-this-is-made.md', 'components/cafe-menu-line/cafe-menu-line.example.md']) {
+    assert.ok(read(file).includes(inFile), `${file}: the line of the file`);
+    assert.ok(read(file).includes(onMenu), `${file}: the finished line`);
+  }
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {
